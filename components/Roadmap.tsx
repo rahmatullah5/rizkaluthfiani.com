@@ -30,8 +30,6 @@ export default function Roadmap() {
     return () => obs.disconnect();
   }, []);
 
-  const r = rows[open];
-
   return (
     <div ref={ref} className={`${s.wrap} ${shown ? s.shown : ""}`}>
       <div className={s.chart}>
@@ -86,39 +84,42 @@ export default function Roadmap() {
         <span className={s.today} aria-hidden />
       </div>
 
-      <div className={s.detail} key={open}>
-        <div className={s.dHead}>
-          <span
-            className={s.chip}
-            style={{ background: TRACK_COLOR[r.track] }}
-          >
-            {r.track}
-          </span>
-          <span className={s.period}>{r.period}</span>
-        </div>
-        <h3>{r.role}</h3>
-        <p className={s.company}>
-          {r.companyUrl ? (
-            <a href={r.companyUrl} target="_blank" rel="noreferrer">
-              {r.company} ↗
-            </a>
-          ) : (
-            r.company
-          )}{" "}
-          · {r.mode}
-        </p>
-        <ul>
-          {r.bullets.map((b) => (
-            <li key={b}>{b}</li>
-          ))}
-        </ul>
-        {r.outcome && (
-          <p className={s.outcome}>
-            <span>Result</span>
-            {r.outcome}
+      {/* Every role stays in the HTML so search engines can read them all. */}
+      {rows.map((r, i) => (
+        <div key={r.company} className={s.detail} hidden={i !== open}>
+          <div className={s.dHead}>
+            <span
+              className={s.chip}
+              style={{ background: TRACK_COLOR[r.track] }}
+            >
+              {r.track}
+            </span>
+            <span className={s.period}>{r.period}</span>
+          </div>
+          <h3>{r.role}</h3>
+          <p className={s.company}>
+            {r.companyUrl ? (
+              <a href={r.companyUrl} target="_blank" rel="noreferrer">
+                {r.company} ↗
+              </a>
+            ) : (
+              r.company
+            )}{" "}
+            · {r.mode}
           </p>
-        )}
-      </div>
+          <ul>
+            {r.bullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+          {r.outcome && (
+            <p className={s.outcome}>
+              <span>Result</span>
+              {r.outcome}
+            </p>
+          )}
+        </div>
+      ))}
     </div>
   );
 }

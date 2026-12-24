@@ -90,27 +90,26 @@ export default function Backlog() {
                 </span>
                 <span className={s.year}>{c.year}</span>
               </button>
-              {isOpen && (
-                <div className={s.body}>
-                  <dl>
-                    <div>
-                      <dt>Problem</dt>
-                      <dd>{c.question}</dd>
-                    </div>
-                    <div>
-                      <dt>What I did</dt>
-                      <dd>{c.did}</dd>
-                    </div>
-                    <div>
-                      <dt>Result</dt>
-                      <dd>{c.result}</dd>
-                    </div>
-                  </dl>
-                  <a href={c.href} target="_blank" rel="noreferrer">
-                    Open on {c.linkLabel} ↗
-                  </a>
-                </div>
-              )}
+              {/* Always in the HTML so search engines can read closed items. */}
+              <div className={s.body} hidden={!isOpen}>
+                <dl>
+                  <div>
+                    <dt>Problem</dt>
+                    <dd>{c.question}</dd>
+                  </div>
+                  <div>
+                    <dt>What I did</dt>
+                    <dd>{c.did}</dd>
+                  </div>
+                  <div>
+                    <dt>Result</dt>
+                    <dd>{c.result}</dd>
+                  </div>
+                </dl>
+                <a href={c.href} target="_blank" rel="noreferrer">
+                  Open on {c.linkLabel} ↗
+                </a>
+              </div>
             </div>
           );
         })}

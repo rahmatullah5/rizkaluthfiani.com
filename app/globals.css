@@ -151,6 +151,12 @@ h3 {
   font-size: clamp(34px, 4.2vw, 54px);
   margin: 10px 0 28px;
 }
+.hero-name {
+  display: block;
+  font-size: clamp(20px, 2vw, 24px);
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
 .hero h1 em {
   font-style: normal;
   color: var(--accent);

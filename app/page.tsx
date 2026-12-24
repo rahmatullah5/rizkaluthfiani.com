@@ -1,5 +1,6 @@
 /** @format */
 
+import type { Metadata } from "next";
 import Sidebar from "@/components/Sidebar";
 import PriorityMatrix from "@/components/PriorityMatrix";
 import WorkflowBoard from "@/components/WorkflowBoard";
@@ -13,7 +14,11 @@ import {
   education,
   certifications,
   extras,
+  profile,
 } from "@/lib/content";
+import { structuredData } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 function ViewHead({
   crumb,
@@ -40,6 +45,10 @@ function ViewHead({
 export default function Home() {
   return (
     <div className="app">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <Sidebar
         counts={{ roadmap: roles.length, backlog: caseStudies.length }}
       />
@@ -51,6 +60,7 @@ export default function Home() {
               rizka <span>/</span> overview
             </p>
             <h1>
+              <span className="hero-name">{profile.name}</span>{" "}
               Product Owner who decides <em>what gets built next</em> — and
               makes sure it ships.
             </h1>
@@ -66,6 +76,10 @@ export default function Home() {
               <div>
                 <dt>Also</dt>
                 <dd>SQL, Python, Power BI</dd>
+              </div>
+              <div>
+                <dt>Based</dt>
+                <dd>{profile.location}</dd>
               </div>
             </dl>
             <div className="cta-row">
@@ -104,7 +118,7 @@ export default function Home() {
         </section>
 
         <section id="specs" className="view">
-          <ViewHead crumb="specs" title="Specs" />
+          <ViewHead crumb="specs" title="Skills and education" />
           <div className="specs">
             <div className="panel">
               <h3>Toolkit</h3>

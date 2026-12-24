@@ -11,10 +11,18 @@ import {
   certifications,
   extras,
 } from "@/lib/content";
+import { og } from "@/lib/site";
 import s from "./resume.module.css";
 
+const title = "Resume — Rizka Luthfiani, Product Owner";
+const description =
+  "Resume of Rizka Luthfiani Fakhriah, Product Owner and Project Manager in Jakarta: experience, skills, projects, education and certifications.";
+
 export const metadata: Metadata = {
-  title: "Resume — Rizka Luthfiani, Product Owner",
+  title,
+  description,
+  alternates: { canonical: "/resume" },
+  openGraph: og("/resume", title, description),
 };
 
 const resumeSummary =
