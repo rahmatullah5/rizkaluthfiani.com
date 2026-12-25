@@ -14,8 +14,9 @@ export const TITLE =
 export const DESCRIPTION =
   "Rizka Luthfiani Fakhriah is a Product Owner in Jakarta, Indonesia. Backlogs, user stories and sprint delivery, backed by SQL, Python and Power BI.";
 
-/** Bump when lib/content.ts changes; used by the sitemap and structured data. */
-export const UPDATED = "2026-12-24";
+/** Bump when lib/content.ts changes; used by the sitemap and structured data.
+ *  Keep the time and timezone: Google rejects a bare date for dateModified. */
+export const UPDATED = "2026-12-25T09:00:00+07:00";
 
 /** Open Graph block. A child route replaces its parent's whole openGraph
  *  object, so every page builds its own through here. */
